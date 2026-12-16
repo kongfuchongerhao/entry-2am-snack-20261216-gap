@@ -30,7 +30,15 @@ needs no oven, and leaves almost nothing to wash."""
 
 
 def build_recipe():
-    """Join the blocks with blank lines and check the size."""
+    """Join the blocks with blank lines and check the result.
+
+    Two guards: the ingredient list must name exactly three
+    items (the contest's whole point), and the finished text
+    must stay at the approved 491 bytes.
+    """
+    listed = [line for line in INGREDIENTS.splitlines()
+              if line[:2] in ("1.", "2.", "3.")]
+    assert len(listed) == 3, f"expected 3 ingredients, got {len(listed)}"
     recipe = "\n\n".join([TITLE, INGREDIENTS, METHOD, CLOSING]) + "\n"
     size = len(recipe.encode("utf-8"))
     assert size == 491, f"expected 491 bytes, got {size}"
